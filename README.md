@@ -2,6 +2,8 @@
 
 Vue 3 App, die die SQLite-Datenbank `kiwi.db` im Browser lädt und durchsuchbar macht.
 
+Online: [https://db.projekt-kiwi.at](https://db.projekt-kiwi.at) (Projekt-Website: [https://projekt-kiwi.at](https://projekt-kiwi.at))
+
 ## Starten
 
 ```bash
