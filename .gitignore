@@ -4,3 +4,15 @@ dist
 
 files/
 
+kiwi_mail.db
+
+# Privat, nur lokal (öffentliches Repo)
+dokumente/
+kiwi_share/
+wiki/
+.obsidian/
+
+# Supabase: lokale Zugangsdaten und Partner-Adressen
+.env.local
+.env.*.local
+supabase/*.local.sql

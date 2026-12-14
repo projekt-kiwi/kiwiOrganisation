@@ -1,4 +1,6 @@
 import { ref, shallowRef } from 'vue'
+// wasm aus dem installierten Paket mitliefern: die CDN-Datei (sql.js.org) passt nicht zur installierten Version
+import sqlWasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
 
 const DB_URL = `${import.meta.env.BASE_URL}kiwi.db`
 
@@ -25,7 +27,7 @@ export function useKiwiDb() {
     try {
       const initSqlJs = await getInitSqlJs()
       const SQL = await initSqlJs({
-        locateFile: (file) => `https://sql.js.org/dist/${file}`,
+        locateFile: () => sqlWasmUrl,
       })
       const response = await fetch(DB_URL)
       if (!response.ok) throw new Error(`Failed to load database: ${response.status}`)

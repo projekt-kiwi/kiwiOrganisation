@@ -30,3 +30,14 @@ npm run preview   # Vorschau des Builds
 ```
 
 Die Datei `public/kiwi.db` wird beim Build nach `dist/` übernommen.
+
+## Partner-Portal (Supabase)
+
+Der Tab „Partner-Portal“ lässt Konsortialpartner mit einem gemeinsamen Login (Benutzername `kiwi`) einloggen, ihre Organisation wählen und ihre Workshop-Termine selbst eintragen. Backend: Supabase (Postgres mit Row Level Security), Schema in `supabase/migrations/`.
+
+```bash
+cp .env.example .env.local   # URL und Publishable Key eintragen
+npm run dev
+```
+
+Für den Build auf GitHub Pages müssen die Repository-Variablen `VITE_SUPABASE_URL` und `VITE_SUPABASE_PUBLISHABLE_KEY` gesetzt sein (siehe `.github/workflows/deploy-pages.yml`). Ohne sie zeigt der Tab einen Hinweis, der Rest der App läuft normal.
